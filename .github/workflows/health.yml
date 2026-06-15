@@ -1,0 +1,32 @@
+name: Health monitoring
+
+# Scheduled synthetic monitoring: runs only the API/health checks (no browser)
+# every 6 hours, so you find out if premium-renting.com goes down or slow even
+# when nobody pushed code. Also runnable on demand.
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run API / health checks
+        run: mvn -B -ntp test -Dtest=ApiHealthTest
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-reports
+          path: target/surefire-reports/

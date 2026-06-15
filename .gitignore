@@ -1,0 +1,20 @@
+# Maven
+target/
+
+# Allure (downloaded CLI + raw results)
+.allure/
+allure-results/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Selenide / Selenium
+build/
+*.png
+*.html.download
+
+# OS
+.DS_Store
+Thumbs.db
